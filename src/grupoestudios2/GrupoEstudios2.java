@@ -20,29 +20,32 @@ public class GrupoEstudios2 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // Inicializar la plataforma JADE con Sniffer
+        // Inicializar JADE
         Runtime rt = Runtime.instance();
-        Profile p = new ProfileImpl();
-        p.setParameter(Profile.GUI, "true");  // Habilitar interfaz gráfica
-        AgentContainer container = rt.createMainContainer(p);
+        Profile p1 = new ProfileImpl();
+        p1.setParameter(Profile.GUI, "true"); 
+        AgentContainer mainContainer = rt.createMainContainer(p1);
+        
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new LoginGui().setVisible(true);
+            }
+        });
+
 
         try {
-            // Iniciar AgenteConexion
-            AgentController agenteConexionController = container.createNewAgent(
-                    "AgenteConexion", AgenteConexion.class.getName(), new Object[0]);
-            agenteConexionController.start();
+            // Crear el agente de autenticación
+            AgentController agAuthController = mainContainer.createNewAgent("AgenteAutenticacion", "grupoestudios2.AgenteAutenticacion", null);
+            agAuthController.start();
 
-            // Iniciar AgenteRecursosAcademicos
-            AgentController agenteRecursosAcademicosController = container.createNewAgent(
-                    "AgenteRecursosAcademicos", AgenteRecursosAcademicos.class.getName(), new Object[0]);
-            agenteRecursosAcademicosController.start();
-            
-            // Iniciar el Agente de Perfil Estudiantil
-            AgentController agentePerfilController = container.createNewAgent(
-                "AgentePerfilEstudiantil", AgentePerfilEstudiantil.class.getName(), null);
-            agentePerfilController.start();
-        } catch (Exception e) {
-            e.printStackTrace();
+            // Crear el agente de login
+            AgentController agenteLoginController = mainContainer.createNewAgent("AgenteLogin", "grupoestudios2.AgenteLogin", new Object[]{});
+            agenteLoginController.start();
+
+            // Pausa para evitar que el programa principal termine inmediatamente
+            Thread.sleep(5000); // Puedes ajustar este tiempo según sea necesario
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
     }
 

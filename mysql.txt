@@ -1,0 +1,22 @@
+-- Tabla de Estudiantes
+CREATE TABLE estudiantes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombres VARCHAR(255),
+    apellidos VARCHAR(255),
+    carrera VARCHAR(100),
+    ciclo VARCHAR(50),
+    cedula VARCHAR(20),
+    ciudad VARCHAR(100),
+    usuario VARCHAR(50) UNIQUE,
+    contrasena VARCHAR(100),
+    estilo_aprendizaje_id INT,
+    FOREIGN KEY (estilo_aprendizaje_id) REFERENCES estilos_aprendizaje(id)
+);
+
+-- Tabla de Estilos de Aprendizaje
+CREATE TABLE estilos_aprendizaje (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    descripcion TEXT
+);
+
