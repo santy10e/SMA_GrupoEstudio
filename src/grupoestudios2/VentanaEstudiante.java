@@ -8,7 +8,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-
+import java.util.List;
+import grupoestudios2.Estudiante;
 
 public class VentanaEstudiante extends JFrame {
 
@@ -74,16 +75,26 @@ public class VentanaEstudiante extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 AgenteVisualizacionEstudiantes agenteVisualizacionEstudiantes = new AgenteVisualizacionEstudiantes();
                 agenteVisualizacionEstudiantes.obtenerEstudiantesPorEstilo(estiloAprendizaje);
-               
 
             }
         });
-
+        
+        // Boton para generar grupo ALEATORIO
         generarGruposButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Lógica para generar grupos de estudio
-                JOptionPane.showMessageDialog(null, "Generar grupos de estudio");
+                // Crear un objeto AgenteFormacionGrupos
+                AgenteFormacionGrupos agente = new AgenteFormacionGrupos();
+
+                // Obtener estudiantes por estilo
+                List<Estudiante> estudiantes = agente.obtenerEstudiantesPorEstilo(estiloAprendizaje);
+
+                // Obtener el estudiante logueado
+                Estudiante usuarioLogeado = obtenerUsuarioLogeado(nombres, estudiantes);
+
+                // Mostrar la GUI de grupos con los estudiantes obtenidos
+                GruposGUI gruposGUI = new GruposGUI(estudiantes, usuarioLogeado);
+                gruposGUI.setVisible(true);
             }
         });
 
@@ -97,5 +108,14 @@ public class VentanaEstudiante extends JFrame {
 
         // Agregar panel principal a la ventana
         getContentPane().add(panel);
+    }
+
+    private Estudiante obtenerUsuarioLogeado(String nombres, List<Estudiante> estudiantes) {
+        for (Estudiante estudiante : estudiantes) {
+            if (estudiante.getNombre().equals(nombres)) {
+                return estudiante;
+            }
+        }
+        return null;
     }
 }
