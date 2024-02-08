@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry excluding="grupoestudios2/" kind="src" path="src"/>
+	<classpathentry kind="src" path="src/grupoestudios2"/>
+	<classpathentry kind="lib" path="dist/GrupoEstudios3.jar"/>
+	<classpathentry kind="lib" path="dist/lib/jade.jar"/>
+	<classpathentry kind="lib" path="dist/lib/mysql-connector-java-8.0.11.jar"/>
+	<classpathentry kind="output" path="build/classes"/>
+</classpath>
