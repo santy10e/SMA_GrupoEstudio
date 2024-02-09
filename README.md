@@ -1,2 +1,20 @@
-Código BETA para Sistema multiagente (SMA) que permita a los estudiantes de la Universidad Nacional de Loja encontrar y conectarse con compañeros interesados en formar grupos de estudio. 
+**Código BETA para Sistema multiagente (SMA) que permita a los estudiantes de la Universidad Nacional de Loja encontrar y conectarse con compañeros interesados en formar grupos de estudio.**
 
+El objetivo del SMA es ayudar a los usuarios a optimizar su tiempo de estudio al proporcionar una herramienta eficiente para encontrar compañeros de estudio con horarios, materias similares y promover un ambiente colaborativo donde los estudiantes puedan compartir conocimientos, resolver dudas y trabajar juntos en proyectos académicos.
+
+
+
+**Estructura Del proyecto**
+[![Captura-de-pantalla-2024-02-09-a-la-s-18-22-19.png](https://i.postimg.cc/15gByjLZ/Captura-de-pantalla-2024-02-09-a-la-s-18-22-19.png)](https://postimg.cc/vcsfz3YP)
+
+**Agente Autenticación:** Se implementa un agente de autenticación en un sistema multiagente utilizando JADE, que verifica credenciales de usuario y recupera datos estudiantiles de una base de datos MySQL, respondiendo a mensajes de solicitud de inicio de sesión y solicitud de datos estudiantiles enviados por otros agentes.
+
+**Agente Login:** Se implementa un agente de inicio de sesión (`AgenteLogin`) que proporciona una interfaz gráfica de usuario (GUI) para que los usuarios ingresen sus credenciales. La GUI contiene campos de texto para el nombre de usuario y la contraseña, así como botones para iniciar sesión y registrarse. Cuando un usuario intenta iniciar sesión, se envía un mensaje al agente de autenticación (`AgenteAutenticacion`) con las credenciales proporcionadas. Si la autenticación es exitosa, se muestra un mensaje de confirmación y se abre una ventana que muestra los datos del estudiante correspondientes al usuario autenticado. Si la autenticación falla, se muestra un mensaje de error. Si el usuario decide registrarse, se abre una ventana de registro (`AgenteRegistro`).
+
+**AgenteEstudianteSelector:** Este agente de selección de estudiantes (AgenteEstudianteSelector) en un sistema multiagente utilizando JADE. El agente recibe mensajes de solicitud de formación de grupos de estudio, selección de compañeros de grupo y adición de estudiantes a grupos existentes. El comportamiento del agente se define en la clase interna EstudianteSelectorBehaviour, que maneja la lógica de procesamiento de los mensajes recibidos. Cuando se solicita la formación de un grupo, el agente selecciona a los estudiantes adecuados según su estilo de aprendizaje y los envía al solicitante. Una vez que se seleccionan los compañeros de grupo, se forma un nuevo grupo de estudio o se agregan estudiantes a un grupo existente, con un límite máximo de 5 estudiantes por grupo.
+
+**AgenteFormacionGrupos:** agente de formación de grupos (AgenteFormacionGrupos) en un sistema multiagente utilizando JADE. El agente recibe solicitudes para formar un grupo de estudio con un estilo de aprendizaje específico. Luego, selecciona un compañero de estudio aleatorio para el usuario que inició la solicitud y envía la información del grupo al agente solicitante. Utiliza una base de datos MySQL para obtener la información de los estudiantes y muestra los estudiantes seleccionados en una ventana de mensaje para su visualización. La formación de grupo se realiza de forma aleatoria, limitando la selección a un máximo de 5 estudiantes.
+
+**AgenteVisualizacionEstudiantes** Es un agente que responde a mensajes de solicitud para obtener una lista de estudiantes por estilo de aprendizaje desde una base de datos MySQL. El agente utiliza un comportamiento cíclico para recibir y procesar mensajes. Cuando recibe un mensaje de solicitud que comienza con "Estudiantes por estilo:", extrae el estilo de aprendizaje del contenido del mensaje y realiza una consulta a la base de datos para obtener la lista de estudiantes con ese estilo. Luego, construye una lista de cadenas que contienen información sobre cada estudiante (nombres, apellidos, estilo de aprendizaje, carrera y ciclo), y envía esta lista como contenido de un mensaje de respuesta al remitente del mensaje original. Además, muestra la lista de estudiantes en una interfaz gráfica de usuario (VisualizacionEstudiantesGui).
+
+**Requisitos**
