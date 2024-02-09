@@ -1,5 +1,7 @@
 package grupoestudios2;
 
+// GUI PARA GRUPO ALEATORIO
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -17,7 +19,7 @@ public class GruposGUI extends JFrame {
     private JButton enviarButton;
 
     public GruposGUI(List<Estudiante> estudiantes, Estudiante usuarioLogeado) {
-        setTitle("Grupos de Estudiantes");
+        setTitle("Grupos de Estudiantes prueba");
         setSize(800, 600); // Cambié el tamaño para que se vea mejor
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);

@@ -10,6 +10,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.util.List;
 import grupoestudios2.Estudiante;
+import java.util.ArrayList;
 
 public class VentanaEstudiante extends JFrame {
 
@@ -64,10 +65,12 @@ public class VentanaEstudiante extends JFrame {
         // Botones
         JButton verEstudiantesButton = new JButton("Ver Estudiantes");
         JButton generarGruposButton = new JButton("Generar Grupos");
+        JButton crearGrupoEstudioButton = new JButton("Crear Grupo de Estudio");
 
         // Estilo para los botones
         verEstudiantesButton.setPreferredSize(new Dimension(200, 50));
         generarGruposButton.setPreferredSize(new Dimension(200, 50));
+        crearGrupoEstudioButton.setPreferredSize(new Dimension(200, 50));
 
         // Acciones de los botones
         verEstudiantesButton.addActionListener(new ActionListener() {
@@ -75,10 +78,9 @@ public class VentanaEstudiante extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 AgenteVisualizacionEstudiantes agenteVisualizacionEstudiantes = new AgenteVisualizacionEstudiantes();
                 agenteVisualizacionEstudiantes.obtenerEstudiantesPorEstilo(estiloAprendizaje);
-
             }
         });
-        
+
         // Boton para generar grupo ALEATORIO
         generarGruposButton.addActionListener(new ActionListener() {
             @Override
@@ -98,9 +100,38 @@ public class VentanaEstudiante extends JFrame {
             }
         });
 
+// Botón para crear grupo de estudio
+        crearGrupoEstudioButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Obtener el usuario logueado
+                EstudianteDAO estudianteDAO = new EstudianteDAO();
+                List<Estudiante> estudiantes = estudianteDAO.obtenerEstudiantesPorEstilo(estiloAprendizaje);
+                if (!estudiantes.isEmpty()) {
+                    Estudiante usuarioLogeado = estudiantes.get(0); // Supongamos que el usuario logueado es el primer estudiante de la lista
+
+                    // Crear una instancia de EstudianteSelectorAgent y pasarle la lista de estudiantes
+                    EstudianteSelectorAgent estudianteSelector = new EstudianteSelectorAgent(estudiantes);
+                    estudianteSelector.setup();
+
+                    // Crear y mostrar GrupoEstudioGUI con el usuario logueado ya seleccionado
+                    SwingUtilities.invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            GrupoEstudioGUI grupoEstudioGUI = new GrupoEstudioGUI(estudiantes);
+                            grupoEstudioGUI.setVisible(true);
+                        }
+                    });
+                } else {
+                    System.out.println("No se encontraron estudiantes en la base de datos.");
+                }
+            }
+        });
+
         // Agregar botones al panel de botones
         botonesPanel.add(verEstudiantesButton);
         botonesPanel.add(generarGruposButton);
+        botonesPanel.add(crearGrupoEstudioButton);
 
         // Agregar paneles al panel principal
         panel.add(datosPanel, BorderLayout.CENTER);
