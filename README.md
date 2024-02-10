@@ -58,16 +58,29 @@ Sistema de gestión de bases de datos relacional de código abierto y ampliament
 - **[BaseDatos]**
 La base de datos debe llevar el nombre de: sma_grupo
 
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-39-59.png](https://i.postimg.cc/sDqr2bxP/Captura-de-pantalla-2024-02-09-a-la-s-18-39-59.png)](https://postimg.cc/HVwKZZQj)
-
 # 🚀 Capturas de Pantalla <a name="capturas"></a>
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-42-12.png](https://i.postimg.cc/Nj6zwnHj/Captura-de-pantalla-2024-02-09-a-la-s-18-42-12.png)](https://postimg.cc/G4pQFqKW)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-42-24.png](https://i.postimg.cc/D04xpphF/Captura-de-pantalla-2024-02-09-a-la-s-18-42-24.png)](https://postimg.cc/tnydY57m)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-42-37.png](https://i.postimg.cc/xjkYS0Tj/Captura-de-pantalla-2024-02-09-a-la-s-18-42-37.png)](https://postimg.cc/hhqNLRdN)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-42-47.png](https://i.postimg.cc/3JmTdnvP/Captura-de-pantalla-2024-02-09-a-la-s-18-42-47.png)](https://postimg.cc/tYqfcdD5)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-43-29.png](https://i.postimg.cc/hGPWZn5B/Captura-de-pantalla-2024-02-09-a-la-s-18-43-29.png)](https://postimg.cc/nX5PMyxR)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-43-51.png](https://i.postimg.cc/k42r9cCY/Captura-de-pantalla-2024-02-09-a-la-s-18-43-51.png)](https://postimg.cc/ftQqfYJY)
-[![Captura-de-pantalla-2024-02-09-a-la-s-18-44-26.png](https://i.postimg.cc/fyd6SRJx/Captura-de-pantalla-2024-02-09-a-la-s-18-44-26.png)](https://postimg.cc/ZvTf1ZPR)
+
+<div style="display: flex; flex-wrap: wrap;">
+    <a href="https://postimg.cc/G4pQFqKW" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/Nj6zwnHj/Captura-de-pantalla-2024-02-09-a-la-s-18-42-12.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-42-12.png" width="400" height="auto"/>
+    </a>
+    <a href="https://postimg.cc/tnydY57m" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/D04xpphF/Captura-de-pantalla-2024-02-09-a-la-s-18-42-24.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-42-24.png" width="400" height="auto"/>
+    </a>
+    <a href="https://postimg.cc/hhqNLRdN" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/xjkYS0Tj/Captura-de-pantalla-2024-02-09-a-la-s-18-42-37.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-42-37.png" width="400" height="auto"/>
+    </a>
+    <a href="https://postimg.cc/nX5PMyxR" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/hGPWZn5B/Captura-de-pantalla-2024-02-09-a-la-s-18-43-29.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-43-29.png" width="400" height="auto"/>
+    </a>
+    <a href="https://postimg.cc/ftQqfYJY" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/k42r9cCY/Captura-de-pantalla-2024-02-09-a-la-s-18-43-51.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-43-51.png" width="400" height="auto"/>
+    </a>
+    <a href="https://postimg.cc/ZvTf1ZPR" style="margin-right: 10px; margin-bottom: 10px;">
+        <img src="https://i.postimg.cc/fyd6SRJx/Captura-de-pantalla-2024-02-09-a-la-s-18-44-26.png" alt="Captura-de-pantalla-2024-02-09-a-la-s-18-44-26.png" width="400" height="auto"/>
+    </a>
+</div>
+
 
 
 # 💻 Instrucciones <a name="instrucciones"></a>
