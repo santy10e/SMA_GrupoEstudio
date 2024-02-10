@@ -13,6 +13,12 @@
 - [🛠 Requisistos](#🛠-requisitos)
 - [🚀 Capturas de Pantalla](#capturas)
 - [💻 Instrucciones](#instrucciones)
+    - [Inicio Sesión](#inicio)
+    - [Registro Nuevo Estudiante](#registro)
+    - [Formación Grupos Estudio](#grupo)
+    - [Visualizar Estudiante por Estilo](#estilo)
+    - [Agregar mensajes al grupo de estudio](#mensajes)
+    - [Cerrar Sesión](#cerrar)
 - [👥 Autor](#autor)
 
 
@@ -66,34 +72,34 @@ La base de datos debe llevar el nombre de: sma_grupo
 
 # 💻 Instrucciones <a name="instrucciones"></a>
 
-### *Inicio de sesión:*
+### *Inicio de sesión:* <a name="inicio"></a>
 - Abre la aplicación y selecciona la opción "Iniciar Sesión".
 - Ingresa tu nombre de usuario y contraseña.
 - Haz clic en el botón "Iniciar Sesión".
 
-### *Registro de nuevo estudiante:*
+### *Registro de nuevo estudiante:* <a name="registro"></a>
 Si eres un nuevo usuario, selecciona la opción "Registrarse".
 - Completa todos los campos del formulario de registro con tus datos personales.
 - Selecciona tus preferencias de aprendizaje en las preguntas desplegables.
 - Haz clic en el botón "Registrar" para completar el registro.
 
-### *Formación de grupos de estudio:*
+### *Formación de grupos de estudio:* <a name="grupo"></a>
 Una vez iniciada la sesión, selecciona la opción para formar un nuevo grupo de estudio.
 - Selecciona el estilo de aprendizaje que deseas para tu grupo.
 - Selecciona a los compañeros de grupo de la lista presentada.
 - Confirma la selección y espera la confirmación de la formación del grupo.
 
-### **V*isualización de estudiantes por estilo:
+### *Visualización de estudiantes por estilo:* <a name="estilo"></a>
 Si deseas ver una lista de estudiantes con un estilo de aprendizaje específico:
 - Selecciona la opción "Visualizar Estudiantes por Estilo".
 - Elige el estilo de aprendizaje deseado.
 - Espera la lista de estudiantes que se mostrará en la interfaz gráfica.
 
-### *Agregar mensajes al grupo de estudio:*
+### *Agregar mensajes al grupo de estudio:* <a name="mensajes"></a>
 Una vez que estés en un grupo de estudio, puedes agregar mensajes al chat del grupo.
 Escribe tu mensaje en el campo de texto y haz clic en el botón "Enviar" para compartirlo con tus compañeros de grupo.
 
-### *Cerrar sesión:*
+### *Cerrar sesión:* <a name="cerrar"></a>
 Cuando hayas terminado de usar la aplicación, cierra sesión para proteger tu cuenta.
 - Selecciona la opción "Cerrar Sesión" para finalizar tu sesión actual.
 
