@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.*;
 
-public class AgenteRegistro extends JFrame implements ActionListener {
+public class RegistroGUI extends JFrame implements ActionListener {
 
     private JButton btnRegistrar;
     private JButton btnIniciarSesion;
@@ -26,7 +26,7 @@ public class AgenteRegistro extends JFrame implements ActionListener {
     private JComboBox<String> cmbPregunta3;
     private JComboBox<String> cmbPregunta4;
 
-    public AgenteRegistro() {
+    public RegistroGUI() {
         initComponents();
         setLocationRelativeTo(null);
     }
@@ -267,7 +267,7 @@ public class AgenteRegistro extends JFrame implements ActionListener {
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            new AgenteRegistro().setVisible(true);
+            new RegistroGUI().setVisible(true);
         });
     }
 }

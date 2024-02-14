@@ -1,3 +1,5 @@
+//Agente que el usuario selecciona sus compañeros de grupo
+
 package grupoestudios2;
 
 import jade.core.AID;
@@ -9,11 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class EstudianteSelectorAgent extends Agent {
+public class AgenteEstudianteSelector extends Agent {
+
     private List<Estudiante> estudiantes;
     private List<GrupoEstudio> grupos;
 
-    public EstudianteSelectorAgent(List<Estudiante> estudiantes) {
+    public AgenteEstudianteSelector(List<Estudiante> estudiantes) {
         this.estudiantes = estudiantes;
         this.grupos = new ArrayList<>();
     }
@@ -87,9 +90,32 @@ public class EstudianteSelectorAgent extends Agent {
         }
 
         private List<Estudiante> obtenerEstudiantesPorEstilo(String estilo) {
+            // Convertir el estilo de aprendizaje a un valor numérico
+            int estiloNumerico = convertirEstiloANumerico(estilo);
+
+            // Calcular la distancia euclidiana entre el estilo de aprendizaje del estudiante y el estilo buscado
             return estudiantes.stream()
-                    .filter(estudiante -> estudiante.getEstiloAprendizaje().equals(estilo))
+                    .filter(estudiante -> calcularDistanciaEuclidiana(convertirEstiloANumerico(estudiante.getEstiloAprendizaje()), estiloNumerico) == 0)
                     .collect(Collectors.toList());
+        }
+
+        private double calcularDistanciaEuclidiana(int estiloEstudiante, int estiloBuscado) {
+            return Math.abs(estiloEstudiante - estiloBuscado);
+        }
+
+        private int convertirEstiloANumerico(String estilo) {
+            // Aquí puedes definir tu propia lógica para asignar un valor numérico a cada estilo de aprendizaje
+            // Por ejemplo, podrías asignar valores del 1 al n dependiendo de la cantidad de estilos que tengas
+            if (estilo.equalsIgnoreCase("visual")) {
+                return 1;
+            } else if (estilo.equalsIgnoreCase("auditivo")) {
+                return 2;
+            } else if (estilo.equalsIgnoreCase("kinestésico")) {
+                return 3;
+            } else {
+                // Por defecto, devolver 0 para estilos desconocidos
+                return 0;
+            }
         }
 
         private void enviarListaEstudiantes(List<Estudiante> estudiantes, AID receiver) {

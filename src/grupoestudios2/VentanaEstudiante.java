@@ -111,7 +111,7 @@ public class VentanaEstudiante extends JFrame {
                     Estudiante usuarioLogeado = estudiantes.get(0); // Supongamos que el usuario logueado es el primer estudiante de la lista
 
                     // Crear una instancia de EstudianteSelectorAgent y pasarle la lista de estudiantes
-                    EstudianteSelectorAgent estudianteSelector = new EstudianteSelectorAgent(estudiantes);
+                    AgenteEstudianteSelector estudianteSelector = new AgenteEstudianteSelector(estudiantes);
                     estudianteSelector.setup();
 
                     // Crear y mostrar GrupoEstudioGUI con el usuario logueado ya seleccionado

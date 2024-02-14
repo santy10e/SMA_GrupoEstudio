@@ -91,7 +91,7 @@ public class AgenteLogin extends Agent {
         registroButton.addActionListener(new ActionListener(){
         @Override
         public void actionPerformed(ActionEvent e) {
-               AgenteRegistro registro = new AgenteRegistro();
+               RegistroGUI registro = new RegistroGUI();
                registro.setVisible(true);
             }
         });
